@@ -1,6 +1,6 @@
 {
   "github": {
     "repository": "tikwolf/blogger-pwa",
-    "branch": "main"
+    "branch": "fix/onesignal-pwa-service-worker"
   }
 }

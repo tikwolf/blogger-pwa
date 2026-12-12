@@ -13,6 +13,10 @@ declare const __OPTIONS__: string;
 interface OneSignalOptions {
   appId?: string;
   allowLocalhostAsSecureOrigin?: boolean;
+  serviceWorkerPath: string;
+  serviceWorkerParam: {
+    scope: string;
+  };
 }
 
 export interface PWAOptions {
@@ -108,6 +112,8 @@ if ('serviceWorker' in navigator) {
     const oneSignalConfig = {
       appId: config.oneSignal.appId,
       allowLocalhostAsSecureOrigin: config.oneSignal.allowLocalhostAsSecureOrigin,
+      serviceWorkerPath: config.oneSignal.serviceWorkerPath,
+      serviceWorkerParam: config.oneSignal.serviceWorkerParam,
     } satisfies OneSignalOptions;
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(initializeOneSignal(oneSignalConfig));

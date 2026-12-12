@@ -238,6 +238,8 @@ const pwaOptions: PWAOptions = {
     enabled: false,
     sdk: 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js',
     ...config.oneSignal,
+    serviceWorkerPath: config.oneSignal?.serviceWorkerPath ?? '/app/serviceworker.js',
+    serviceWorkerParam: config.oneSignal?.serviceWorkerParam ?? { scope: '/' },
   },
   serviceWorker: {
     source: '/app/serviceworker.js',

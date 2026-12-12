@@ -7,6 +7,10 @@ import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategi
 
 declare const self: ServiceWorkerGlobalScope;
 
+// Load OneSignal Web SDK v16 handlers into the existing Workbox worker.
+// Both libraries must share this single root-scoped Service Worker.
+self.importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
+
 self.skipWaiting();
 clientsClaim();
 

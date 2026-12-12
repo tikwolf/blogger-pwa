@@ -247,6 +247,11 @@ export default defineConfig({
     enabled: true,
     appId: 'bc311607-b25d-489b-81d5-85008bfd8bed',
     allowLocalhostAsSecureOrigin: true,
+    // Reuse the root-scoped Workbox worker; do not register a competing worker.
+    serviceWorkerPath: '/app/serviceworker.js',
+    serviceWorkerParam: {
+      scope: '/',
+    },
   },
 
   origin: 'https://tikwolf.com',
