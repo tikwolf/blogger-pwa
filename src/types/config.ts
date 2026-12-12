@@ -4,6 +4,10 @@ export interface OneSignalConfig {
   enabled?: boolean;
   appId: string;
   allowLocalhostAsSecureOrigin?: boolean;
+  serviceWorkerPath?: string;
+  serviceWorkerParam?: {
+    scope: string;
+  };
 }
 
 export interface PWAConfig {
